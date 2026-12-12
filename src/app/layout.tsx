@@ -23,6 +23,16 @@ export const metadata: Metadata = {
   description:
     "Descarga FINGO para Android: registra ingresos y gastos, controla presupuestos por categoría y entiende en qué se va tu dinero.",
   applicationName: "FINGO",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/brand/fingo-icon.png", type: "image/png", sizes: "1024x1024" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/brand/fingo-icon.png", sizes: "1024x1024", type: "image/png" },
+    ],
+  },
   keywords: [
     "FINGO",
     "finanzas personales",
