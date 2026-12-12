@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FINGO — Landing page
 
-## Getting Started
+Landing page de la app FINGO, construida con Next.js 16 (App Router), React 19 y CSS Modules. Usa la identidad visual y los capturas de la app que viven en `DOCS/visuales` y `fingo_mobile/assets`.
 
-First, run the development server:
+## Contenido
+
+- Hero con el eslogan, capturas de la app y accesos a la descarga.
+- Secciones de funciones, pantallas, cómo funciona, descarga, proyecto y preguntas frecuentes.
+- Tema oscuro por defecto y alternancia a claro con persistencia en `localStorage` (`fingo-theme`).
+- Enlace de descarga del APK en `public/downloads/fingo.apk`.
+
+## Desarrollo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Producción
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+Si vas a desplegar el sitio, define `NEXT_PUBLIC_SITE_URL` con la URL pública para que las imágenes de Open Graph se resuelvan correctamente:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+NEXT_PUBLIC_SITE_URL=https://tu-dominio.com npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Actualizar el APK
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+El enlace apunta a `public/downloads/fingo.apk`. Para publicar una nueva compilación, reemplaza ese archivo por el APK generado en el proyecto móvil:
 
-## Deploy on Vercel
+```powershell
+Copy-Item ..\fingo_mobile\build\app\outputs\flutter-apk\app-release.apk .\public\downloads\fingo.apk
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+El tamaño y la versión que se muestran en la página están escritos en `src/app/page.tsx`. Actualízalos si cambia el APK.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> El APK pesa cerca de 51 MB. Si el repositorio se publica en un remoto, considera Git LFS o alojar el archivo fuera del repositorio.
+
+## Estructura
+
+```text
+src/
+  app/
+    layout.tsx        Metadatos, fuente Poppins y tema inicial
+    page.tsx          Contenido de la landing
+    page.module.css   Estilos de la landing
+    globals.css       Tokens de color, modo claro/oscuro y base
+  components/
+    icons.tsx         Iconos SVG
+    theme-toggle.tsx  Alternancia de tema persistente
+public/
+  brand/              Símbolo e ícono de FINGO
+  screens/            Capturas de la app
+  downloads/          APK descargable
+```
+
+## Créditos visuales
+
+Los logos, capturas y guías de color provienen de `DOCS/visuales`, `DOCS/diseno_movil` y `fingo_mobile/assets`. La paleta y la tipografía siguen `DOCS/diseno_movil/guia_visual.md`.
